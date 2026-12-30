@@ -1,0 +1,7 @@
+sam3_lidar_fusion_node:
+  ros__parameters:
+    # Transform from input cloud frame to camera optical frame.
+    # Rodrigues axis-angle vector in radians, not roll/pitch/yaw.
+    rotation_vector: [1.2, -1.2, 1.2]
+    # Translation along camera X, Y, Z in metres.
+    translation_vector: [0.0, 0.0, 0.0]

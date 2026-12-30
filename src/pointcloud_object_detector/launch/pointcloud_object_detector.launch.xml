@@ -1,0 +1,78 @@
+<launch>
+
+  <arg name="input_topic"
+       default="/lidar/points"/>
+
+  <arg name="roi_topic"
+       default="/lidar/roi_cloud"/>
+
+  <arg name="filtered_topic"
+       default="/lidar/filtered_cloud"/>
+
+  <arg name="voxel_size"
+       default="0.4"/>
+
+  <arg name="roi_x_min"
+       default="-15.0"/>
+
+  <arg name="roi_x_max"
+       default="15.0"/>
+
+  <arg name="roi_y_min"
+       default="-15.0"/>
+
+  <arg name="roi_y_max"
+       default="15.0"/>
+
+  <arg name="roi_z_min"
+       default="-4.0"/>
+
+  <arg name="roi_z_max"
+       default="4.0"/>
+
+  <arg name="use_sim_time"
+       default="false"/>
+
+
+  <node pkg="pointcloud_object_detector"
+        exec="pointcloud_filter_node"
+        name="pointcloud_object_detector"
+        output="screen">
+
+    <param name="input_topic"
+           value="$(var input_topic)"/>
+
+    <param name="roi_topic"
+           value="$(var roi_topic)"/>
+
+    <param name="filtered_topic"
+           value="$(var filtered_topic)"/>
+
+    <param name="voxel_size"
+           value="$(var voxel_size)"/>
+
+    <param name="roi_x_min"
+           value="$(var roi_x_min)"/>
+
+    <param name="roi_x_max"
+           value="$(var roi_x_max)"/>
+
+    <param name="roi_y_min"
+           value="$(var roi_y_min)"/>
+
+    <param name="roi_y_max"
+           value="$(var roi_y_max)"/>
+
+    <param name="roi_z_min"
+           value="$(var roi_z_min)"/>
+
+    <param name="roi_z_max"
+           value="$(var roi_z_max)"/>
+
+    <param name="use_sim_time"
+           value="$(var use_sim_time)"/>
+
+  </node>
+
+
+</launch>
